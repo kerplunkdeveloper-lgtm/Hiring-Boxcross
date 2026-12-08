@@ -106,7 +106,7 @@ export default function Hero({ onApplyClick, onViewRolesClick }) {
             Coaches · Trainers · Arena Staff
           </span>
           <span className="hidden sm:inline">
-            Discipline. Performance. Community. We're hiring coaches, trainers, and arena staff in Puducherry.
+            Coaches · Trainers · Arena Staff
           </span>
         </motion.p>
 

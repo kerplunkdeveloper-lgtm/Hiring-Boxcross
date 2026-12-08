@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense, useCallback } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import RolesSection from './components/RolesSection';
-import PerksSection from './components/PerksSection';
-import HiringProcessSection from './components/HiringProcessSection';
 import HiringForm from './components/HiringForm';
-import FAQSection from './components/FAQSection';
-import ApplicationSuccessModal from './components/ApplicationSuccessModal';
-import ApiConfigModal from './components/ApiConfigModal';
+
+const PerksSection = lazy(() => import('./components/PerksSection'));
+const HiringProcessSection = lazy(() => import('./components/HiringProcessSection'));
+const FAQSection = lazy(() => import('./components/FAQSection'));
+const ApplicationSuccessModal = lazy(() => import('./components/ApplicationSuccessModal'));
+const ApiConfigModal = lazy(() => import('./components/ApiConfigModal'));
 
 export default function App() {
   const [selectedRoleForForm, setSelectedRoleForForm] = useState(null);
@@ -28,17 +29,31 @@ export default function App() {
     restDelta: 0.001
   });
 
-  // Track scroll position to show floating "Back to Top" button & mobile quick action
+  // Track scroll position (rAF-throttled + state-deduped to avoid layout thrashing)
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.pageYOffset;
-      setShowScrollTop(scrollY > 400);
+    let ticking = false;
+    let cachedFormEl = null;
 
-      const formEl = document.getElementById('apply-form');
-      if (formEl) {
-        const rect = formEl.getBoundingClientRect();
-        const inForm = rect.top <= window.innerHeight * 0.75 && rect.bottom >= window.innerHeight * 0.25;
-        setIsInFormView(inForm);
+    const updateScrollState = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const nextShowTop = scrollY > 400;
+      setShowScrollTop((prev) => (prev === nextShowTop ? prev : nextShowTop));
+
+      if (!cachedFormEl) {
+        cachedFormEl = document.getElementById('apply-form');
+      }
+      if (cachedFormEl) {
+        const rect = cachedFormEl.getBoundingClientRect();
+        const nextInForm = rect.top <= window.innerHeight * 0.75 && rect.bottom >= window.innerHeight * 0.25;
+        setIsInFormView((prev) => (prev === nextInForm ? prev : nextInForm));
+      }
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollState);
       }
     };
 
@@ -47,7 +62,7 @@ export default function App() {
   }, []);
 
   // Deterministic smooth scroll helper (walks offsetTop so it always lands at the exact section start)
-  const scrollToSection = (sectionId) => {
+  const scrollToSection = useCallback((sectionId) => {
     const el = document.getElementById(sectionId);
     if (!el) return;
 
@@ -65,7 +80,7 @@ export default function App() {
       top: Math.max(0, targetTop - navHeight),
       behavior: 'smooth'
     });
-  };
+  }, []);
 
   // When applicant clicks a role in RolesSection
   const handleSelectRoleAndApply = (roleTitle) => {
@@ -122,16 +137,19 @@ export default function App() {
           onSubmissionSuccess={handleSubmissionSuccess}
         />
 
-        {/* Arena Culture & Benefits */}
-        <PerksSection />
+        {/* Below-the-fold sections lazy-loaded for faster initial load */}
+        <Suspense fallback={null}>
+          {/* Arena Culture & Benefits */}
+          <PerksSection />
 
-        {/* Recruitment Pipeline Process */}
-        <HiringProcessSection 
-          onApplyClick={() => scrollToSection('apply-form')}
-        />
+          {/* Recruitment Pipeline Process */}
+          <HiringProcessSection 
+            onApplyClick={() => scrollToSection('apply-form')}
+          />
 
-        {/* FAQs */}
-        <FAQSection />
+          {/* FAQs */}
+          <FAQSection />
+        </Suspense>
       </main>
 
       {/* Official Bottom Brand Marker */}
@@ -195,19 +213,25 @@ export default function App() {
 
       {/* Success Modal upon Form Submission */}
       {successData && (
-        <ApplicationSuccessModal 
-          responseData={successData}
-          applicantData={applicantSnapshot}
-          onReset={handleResetSuccessModal}
-        />
+        <Suspense fallback={null}>
+          <ApplicationSuccessModal 
+            responseData={successData}
+            applicantData={applicantSnapshot}
+            onReset={handleResetSuccessModal}
+          />
+        </Suspense>
       )}
 
       {/* Backend API Environment Switcher */}
-      <ApiConfigModal 
-        isOpen={isApiModalOpen}
-        onClose={() => setIsApiModalOpen(false)}
-        onApiChanged={(newUrl) => setCurrentApiEndpoint(newUrl)}
-      />
+      {isApiModalOpen && (
+        <Suspense fallback={null}>
+          <ApiConfigModal 
+            isOpen={isApiModalOpen}
+            onClose={() => setIsApiModalOpen(false)}
+            onApiChanged={(newUrl) => setCurrentApiEndpoint(newUrl)}
+          />
+        </Suspense>
+      )}
 
     </div>
   );

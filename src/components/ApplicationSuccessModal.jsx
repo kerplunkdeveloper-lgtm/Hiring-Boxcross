@@ -144,25 +144,17 @@ Box & Cross Performance Arena • Puducherry`;
                 <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9 stroke-[2.5]" />
               </motion.div>
 
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ccf141]/10 border border-[#ccf141]/30 text-[#ccf141] text-[10px] font-black uppercase tracking-widest mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#ccf141] animate-ping" />
-                <span>Status: Application Received & Verified</span>
-              </div>
+             
 
               <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-white leading-tight">
-                APPLICATION RECORDED.
+                APPLICATION SUBMISSION SUCCESSFUL
               </h2>
 
               <p className="mt-2 text-neutral-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
-                Thank you for applying to <strong className="text-white">Box & Cross Performance Arena</strong>. 
-                Your candidate profile has been transmitted to our recruitment and coaching leadership team.
+                Thank you for applying to Box & Cross Performance Arena. Your application has been successfully received and is now under review by our recruitment team. Please keep your Application Tracking ID handy for future reference.
               </p>
 
-              <div className="mt-3">
-                <span className="font-athletic text-xl sm:text-2xl text-[#ccf141] tracking-widest uppercase">
-                  "IT'S JUST NEVER ENOUGH."
-                </span>
-              </div>
+             
             </div>
 
             {/* Application Tracking ID Card */}
@@ -211,16 +203,7 @@ Box & Cross Performance Arena • Puducherry`;
             {applicantData && (
               <div className="space-y-4">
                 
-                {/* Section Header */}
-                <div className="flex items-center justify-between pb-1.5 border-b border-neutral-800">
-                  <span className="text-xs font-black uppercase tracking-wider text-neutral-200 flex items-center gap-2">
-                    <Sparkles className="w-3.5 h-3.5 text-[#ccf141]" />
-                    <span>Candidate Submission Summary</span>
-                  </span>
-                  <span className="text-[10px] font-mono text-[#ccf141] font-bold uppercase tracking-wider">
-                    Complete Profile Log
-                  </span>
-                </div>
+                
 
                 {/* 1. Personal & Contact Card */}
                 <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800/90 hover:border-neutral-700 transition-colors">

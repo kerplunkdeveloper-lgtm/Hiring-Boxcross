@@ -7,9 +7,9 @@ export const POSITIONS_LIST = [
     category: "Coaching",
     icon: "Flame",
     badge: "Core Role",
-    experienceNeeded: "1+ Years",
-    summary: "Lead boxing fundamentals, pad-work conditioning, high-energy mitt drills, and technical sparring preparation.",
-    skills: ["Mitt Work", "Heavy Bag Drills", "Footwork", "Sparring Safety", "Conditioning"],
+    experienceNeeded: "1+ Yrs",
+    summary: "Coach boxing fundamentals, mitt work, heavy bag drills, and sparring prep.",
+    skills: ["Mitt Work", "Footwork", "Conditioning"],
     isCoaching: true
   },
   {
@@ -18,9 +18,9 @@ export const POSITIONS_LIST = [
     category: "Coaching",
     icon: "Dumbbell",
     badge: "High Demand",
-    experienceNeeded: "1+ Years",
-    summary: "Design and coach athletic performance, compound barbell lifting, plyometrics, and functional mobility programming.",
-    skills: ["Barbell Mechanics", "Periodization", "Mobility", "MetCon", "Injury Prevention"],
+    experienceNeeded: "1+ Yrs",
+    summary: "Lead barbell strength, athletic conditioning, and mobility programming.",
+    skills: ["Barbell Lifting", "MetCon", "Mobility"],
     isCoaching: true
   },
   {
@@ -29,9 +29,9 @@ export const POSITIONS_LIST = [
     category: "Coaching",
     icon: "Target",
     badge: "Member Centric",
-    experienceNeeded: "1+ Years",
-    summary: "Deliver personalized 1-on-1 transformation coaching, body composition analysis, and tailored client workout journeys.",
-    skills: ["1-on-1 Coaching", "Form Correction", "Client Motivation", "Nutritional Basics"],
+    experienceNeeded: "1+ Yrs",
+    summary: "Deliver 1-on-1 transformation coaching, form correction, and workout plans.",
+    skills: ["1-on-1 Coaching", "Form Check", "Nutrition Basics"],
     isCoaching: true
   },
   {
@@ -39,10 +39,10 @@ export const POSITIONS_LIST = [
     title: "Front Desk Executive",
     category: "Operations",
     icon: "UserCheck",
-    badge: "Frontline Face",
-    experienceNeeded: "0–2 Years",
-    summary: "Welcome athletes and guests, handle desk check-ins, manage scheduling, inquiries, and deliver hospitable arena experiences.",
-    skills: ["Communication", "Guest Hospitality", "CRM / Software", "Multi-tasking"],
+    badge: "Frontline",
+    experienceNeeded: "0–2 Yrs",
+    summary: "Manage athlete check-ins, scheduling, inquiries, and front-desk hospitality.",
+    skills: ["Hospitality", "Scheduling", "CRM"],
     isCoaching: false
   },
   {
@@ -50,10 +50,10 @@ export const POSITIONS_LIST = [
     title: "Membership / Sales Executive",
     category: "Sales",
     icon: "TrendingUp",
-    badge: "Growth Engine",
-    experienceNeeded: "1+ Years",
-    summary: "Tour prospective athletes, explain memberships, follow up on leads, and drive arena community growth.",
-    skills: ["Consultative Sales", "Lead Calling", "Conversion", "Customer Relations"],
+    badge: "Growth",
+    experienceNeeded: "1+ Yrs",
+    summary: "Conduct arena tours, convert leads, and grow the BXC member community.",
+    skills: ["Sales", "Lead Follow-up", "Client Relations"],
     isCoaching: false
   },
   {
@@ -61,10 +61,10 @@ export const POSITIONS_LIST = [
     title: "Housekeeping / Maintenance",
     category: "Facility",
     icon: "Sparkles",
-    badge: "Crucial Arena Standard",
-    experienceNeeded: "0+ Years",
-    summary: "Maintain spotless training floors, sanitize equipment, manage locker rooms, and ensure high safety and hygiene standards.",
-    skills: ["Sanitization", "Equipment Care", "Attention to Detail", "Reliability"],
+    badge: "Arena Care",
+    experienceNeeded: "0+ Yrs",
+    summary: "Keep training floors, equipment, and locker rooms spotless and hygienic.",
+    skills: ["Sanitization", "Equipment Care", "Hygiene"],
     isCoaching: false
   },
   {
@@ -74,8 +74,8 @@ export const POSITIONS_LIST = [
     icon: "Briefcase",
     badge: "Open Call",
     experienceNeeded: "Any",
-    summary: "Have another skill to offer BXC (Physiotherapist, Content Creator, Nutritionist, Arena Manager)? Pitch us your role.",
-    skills: ["Unique Value", "Fitness Passion"],
+    summary: "Physio, content creator, nutritionist, or arena ops? Pitch your role.",
+    skills: ["Specialized Skill", "Fitness Passion"],
     isCoaching: false
   }
 ];

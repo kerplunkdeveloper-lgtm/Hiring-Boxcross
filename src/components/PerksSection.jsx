@@ -25,12 +25,9 @@ export default function PerksSection() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-8 sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 text-[#ccf141] font-display uppercase tracking-widest text-xs font-bold mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ccf141]" />
-            <span>Culture & Benefits</span>
-          </div>
-          <h2 className="font-display font-black text-2xl sm:text-5xl uppercase tracking-tight text-white">
-            WHY BUILD YOUR CAREER AT <span className="text-[#ccf141]">BOX & CROSS</span>?
+         
+          <h2 className="font-display font-black text-2xl sm:text-4xl  text-white">
+           BUILD YOUR FUTURE WITH <span className="text-[#ccf141]">BXC</span>
           </h2>
           
         </motion.div>
@@ -39,6 +36,7 @@ export default function PerksSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {PERKS.map((perk, idx) => {
             const Icon = iconMap[perk.icon] || Trophy;
+            const durations = ['4.2s', '4.8s', '5.4s', '4.6s', '5.1s', '4.4s'];
             return (
               <motion.div
                 key={idx}
@@ -46,24 +44,33 @@ export default function PerksSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4, borderColor: 'rgba(204, 241, 65, 0.5)' }}
-                className="bg-neutral-950/70 rounded-2xl p-5 sm:p-6 border border-neutral-900 transition-colors flex flex-col justify-between"
+                whileHover={{ y: -4 }}
+                className="relative p-[1.5px] overflow-hidden rounded-2xl group shadow-md hover:shadow-volt-glow"
               >
-                <div>
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#ccf141] mb-3 sm:mb-4">
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <h3 className="font-display font-black text-sm sm:text-base text-white uppercase tracking-wide mb-1 sm:mb-1.5">
-                    {perk.title}
-                  </h3>
-                  <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-                    {perk.description}
-                  </p>
-                </div>
+                {/* Smooth Continuous Spinning Neon Volt Border Beam */}
+                <div
+                  className="absolute inset-[-200%] animate-border-spin bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,transparent_270deg,rgba(204,241,65,0.3)_315deg,#ccf141_360deg)] will-change-transform pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity"
+                  style={{ animationDuration: durations[idx % durations.length] }}
+                />
 
-                <div className="mt-4 sm:mt-5 pt-3 border-t border-neutral-900 flex items-center justify-between text-[10px] font-bold text-neutral-500 uppercase tracking-widest">
-                  <span>Arena Standard</span>
-                  <span className="text-[#ccf141] font-mono">0{idx + 1}</span>
+                {/* Inner Card Content */}
+                <div className="relative h-full w-full bg-neutral-950 rounded-[15px] p-5 sm:p-6 border border-neutral-900 group-hover:border-transparent transition-colors flex flex-col justify-between">
+                  <div>
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#ccf141] mb-3 sm:mb-4">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <h3 className="font-display font-black text-sm sm:text-base text-[#ccf141] uppercase tracking-wide mb-1 sm:mb-1.5">
+                      {perk.title}
+                    </h3>
+                    <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                      {perk.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 sm:mt-5 pt-3 border-t border-neutral-900 flex items-center justify-between text-[10px] font-bold text-neutral-500 uppercase tracking-widest">
+                    <span>Arena Standard</span>
+                    <span className="text-[#ccf141] font-mono">0{idx + 1}</span>
+                  </div>
                 </div>
               </motion.div>
             );

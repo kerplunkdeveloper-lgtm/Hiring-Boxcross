@@ -21,16 +21,11 @@ export default function FAQSection() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-8 sm:mb-12"
         >
-          <div className="inline-flex items-center gap-2 text-[#ccf141] font-display uppercase tracking-widest text-xs font-bold mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ccf141]" />
-            <span>Applicant Inquiries</span>
-          </div>
+        
           <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white">
-            FREQUENTLY ASKED <span className="text-[#ccf141]">QUESTIONS</span>
+             <span className="text-[#ccf141]">FAQ</span>
           </h2>
-          <p className="mt-2 text-neutral-400 text-xs sm:text-sm px-2">
-            Common questions regarding interviewing, shifts, and coaching at Box & Cross.
-          </p>
+         
         </motion.div>
 
         <div className="space-y-2 sm:space-y-2.5">

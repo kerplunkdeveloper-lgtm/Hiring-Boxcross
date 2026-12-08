@@ -293,10 +293,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
         
         {/* Compact Form Header */}
         <div className="text-center mb-4 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 border border-neutral-800 text-[#ccf141] text-[10px] font-bold uppercase tracking-widest mb-2 sm:mb-3 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ccf141] animate-pulse" />
-            <span>Careers • Puducherry Arena</span>
-          </div>
+         
 
           <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white">
             APPLY TO <span className="text-[#ccf141] text-glow-volt">BOX & CROSS</span>

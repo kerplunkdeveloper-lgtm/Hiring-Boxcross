@@ -142,24 +142,24 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
   return (
     <section 
       id="roles-section" 
-      className="py-14 sm:py-20 lg:py-24 bg-black border-t border-b border-neutral-900 relative overflow-hidden"
+      className="py-10 sm:py-14 lg:py-16 bg-black border-t border-b border-neutral-900 relative overflow-hidden"
     >
       {/* Background ambient radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#ccf141]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-[#ccf141]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-5 sm:mb-10 gap-4 sm:gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-5 sm:mb-7 gap-3.5 sm:gap-5">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
            
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display font-black text-2xl sm:text-5xl uppercase text-white tracking-tight">
+              <h2 className="font-display font-black text-2xl sm:text-4xl uppercase text-white tracking-tight">
                 OPEN <span className="text-[#ccf141] text-glow-volt">POSITIONS</span>
               </h2>
               <span className="sm:hidden text-[11px] font-mono text-neutral-400">
@@ -250,13 +250,14 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
               return (
                 <div
                   key={role.id}
-                  className="w-[82vw] max-w-[330px] shrink-0 snap-start"
+                  className="w-[80vw] max-w-[310px] shrink-0 snap-start"
                 >
                   <div
-                    className={`h-full rounded-2xl p-5 flex flex-col justify-between border backdrop-blur-xl relative overflow-hidden transition-colors ${
+                    onClick={() => onSelectRoleAndApply && onSelectRoleAndApply(role.id)}
+                    className={`h-full rounded-2xl p-4 flex flex-col justify-between border relative overflow-hidden transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-neutral-950 border-[#ccf141] ring-1 ring-[#ccf141]/50 shadow-volt-glow'
-                        : 'bg-gradient-to-b from-neutral-900/60 to-neutral-950/95 border-white/10'
+                        : 'bg-neutral-950 border-white/10 active:border-[#ccf141]/50'
                     }`}
                   >
                     {/* Subtle Top Accent Line */}
@@ -266,26 +267,26 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
 
                     <div>
                       {/* Top Row: Icon + Badge */}
-                      <div className="flex items-center justify-between mb-4">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+                      <div className="flex items-center justify-between mb-3">
+                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
                           isSelected
                             ? 'bg-[#ccf141] text-black border-[#ccf141]'
                             : 'bg-white/[0.04] border-white/10 text-[#ccf141]'
                         }`}>
-                          <IconComponent className="w-[18px] h-[18px]" />
+                          <IconComponent className="w-4 h-4" />
                         </div>
 
-                        <span className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest bg-[#ccf141]/10 text-[#ccf141] border border-[#ccf141]/25">
+                        <span className="px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest bg-[#ccf141]/10 text-[#ccf141] border border-[#ccf141]/25">
                           {role.badge}
                         </span>
                       </div>
 
                       {/* Title & Meta */}
-                      <h3 className="font-display font-black text-lg text-white uppercase tracking-wide leading-snug">
+                      <h3 className="font-display font-black text-base text-white uppercase tracking-wide leading-snug">
                         {role.title}
                       </h3>
 
-                      <div className="flex items-center gap-2 mt-1.5 mb-3 text-[11px] text-neutral-400">
+                      <div className="flex items-center gap-2 mt-1 mb-2.5 text-[11px] text-neutral-400">
                         <span className="text-[#ccf141] font-semibold">{role.category}</span>
                         <span className="text-neutral-600">•</span>
                         <span className="flex items-center gap-1 text-neutral-400">
@@ -295,7 +296,7 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                       </div>
 
                       {/* Summary */}
-                      <p className="text-neutral-300/90 text-xs leading-relaxed mb-4">
+                      <p className="text-neutral-400 text-xs leading-relaxed mb-3 line-clamp-2">
                         {role.summary}
                       </p>
 
@@ -372,16 +373,17 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                 return (
                   <div
                     key={role.id}
-                    className="px-2.5 sm:px-3 box-border"
+                    className="px-2 sm:px-2.5 box-border"
                     style={{ width: `${cardWidthPercent}%` }}
                   >
                     <motion.div
-                      whileHover={{ y: -6 }}
+                      whileHover={{ y: -4 }}
                       transition={{ duration: 0.2 }}
-                      className={`h-full rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between border backdrop-blur-xl relative overflow-hidden group/card ${
+                      onClick={() => onSelectRoleAndApply && onSelectRoleAndApply(role.id)}
+                      className={`h-full rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between border relative overflow-hidden group/card cursor-pointer ${
                         isSelected
                           ? 'bg-neutral-950 border-[#ccf141] ring-1 ring-[#ccf141]/60 shadow-volt-glow'
-                          : 'bg-neutral-950/90 border-neutral-800/80 hover:border-[#ccf141]/50 hover:shadow-[0_0_30px_rgba(204,241,65,0.08)]'
+                          : 'bg-neutral-950 border-neutral-800/80 hover:border-[#ccf141]/50 hover:shadow-[0_0_24px_rgba(204,241,65,0.08)]'
                       }`}
                     >
                       {/* Subtle accent line on top edge */}
@@ -391,28 +393,26 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
 
                       <div>
                         {/* Card Top: Icon & Badge */}
-                        <div className="flex items-start justify-between mb-4">
-                          <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors border ${
+                        <div className="flex items-center justify-between mb-3.5">
+                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors border ${
                             isSelected 
                               ? 'bg-[#ccf141] text-black border-[#ccf141]'
                               : 'bg-neutral-900 border-neutral-800 text-[#ccf141] group-hover/card:border-[#ccf141]/40'
                           }`}>
-                            <IconComponent className="w-5 h-5" />
+                            <IconComponent className="w-4 h-4" />
                           </div>
                           
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black text-[#ccf141] border border-[#ccf141]/30">
-                              {role.badge}
-                            </span>
-                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black text-[#ccf141] border border-[#ccf141]/30">
+                            {role.badge}
+                          </span>
                         </div>
 
                         {/* Title & Category Info */}
-                        <h3 className="font-display font-black text-xl text-white uppercase tracking-wide group-hover/card:text-[#ccf141] transition-colors">
+                        <h3 className="font-display font-black text-lg text-white uppercase tracking-wide group-hover/card:text-[#ccf141] transition-colors leading-snug">
                           {role.title}
                         </h3>
 
-                        <div className="flex items-center gap-2 mt-1 mb-3 text-xs text-neutral-400">
+                        <div className="flex items-center gap-2 mt-1 mb-2.5 text-xs text-neutral-400">
                           <span className="text-[#ccf141] font-semibold">{role.category}</span>
                           <span>•</span>
                           <span className="flex items-center gap-1 text-neutral-400">
@@ -422,7 +422,7 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                         </div>
 
                         {/* Role Summary */}
-                        <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-4 min-h-[44px]">
+                        <p className="text-neutral-400 text-xs sm:text-[13px] leading-relaxed mb-3.5">
                           {role.summary}
                         </p>
 
@@ -431,7 +431,7 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                           {role.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="px-2 py-0.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-300 group-hover/card:border-neutral-700 transition-colors"
+                              className="px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300 group-hover/card:border-neutral-700 transition-colors"
                             >
                               {skill}
                             </span>
@@ -472,7 +472,7 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
 
         {/* Carousel Bottom Bar: Indicator Dots & Position Counter (Desktop & Tablet) */}
         {isCarouselActive && (
-          <div className="hidden sm:flex mt-8 items-center justify-between px-1">
+          <div className="hidden sm:flex mt-5 items-center justify-between px-1">
             {/* Dot & Bar Indicators */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               {Array.from({ length: maxIndex + 1 }).map((_, idx) => (

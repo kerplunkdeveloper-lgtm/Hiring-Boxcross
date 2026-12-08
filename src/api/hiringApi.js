@@ -1,15 +1,19 @@
 // API Service for BXC Careers & Hiring
 
-const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://api.boxandcross.com';
+const DEFAULT_API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://api.boxandcross.com').replace(/\/+$/, '');
+const REQUEST_TIMEOUT_MS = 30000;
+const ROLES_TIMEOUT_MS = 5000;
+let cachedRoles = null;
 
 // Get active API Base URL from localStorage or default
 export const getApiBaseUrl = () => {
-  return localStorage.getItem('bxc_api_base_url') || DEFAULT_API_BASE;
+  const stored = localStorage.getItem('bxc_api_base_url');
+  return (stored || DEFAULT_API_BASE).replace(/\/+$/, '');
 };
 
 // Set active API Base URL (allows toggling between Live and Localhost)
 export const setApiBaseUrl = (url) => {
-  localStorage.setItem('bxc_api_base_url', url);
+  localStorage.setItem('bxc_api_base_url', (url || '').replace(/\/+$/, ''));
 };
 
 export const API_ENDPOINTS = {
@@ -82,17 +86,12 @@ export const submitHiringApplication = async (formState, resumeFile) => {
 
   // Section 5: Resume & Portfolio
   if (resumeFile) {
-    console.log('[BXC Frontend] 📄 Attaching binary resume file:', {
-      name: resumeFile.name,
-      size: `${(resumeFile.size / 1024).toFixed(1)} KB`,
-      type: resumeFile.type || 'application/octet-stream'
-    });
+    if (import.meta.env.DEV) {
+      console.log('[BXC Frontend] Attaching resume file:', resumeFile.name, `${(resumeFile.size / 1024).toFixed(1)} KB`);
+    }
     formData.append('resume', resumeFile); // Key MUST be 'resume'
   } else if (formState.resumeUrl) {
-    console.log('[BXC Frontend] 🔗 Sending cloud resume URL:', formState.resumeUrl);
     formData.append('resumeUrl', formState.resumeUrl.trim());
-  } else {
-    console.warn('[BXC Frontend] ⚠️ No resume file was attached by candidate!');
   }
 
   if (formState.portfolioLink) {
@@ -108,23 +107,37 @@ export const submitHiringApplication = async (formState, resumeFile) => {
   // Section 6: Declaration
   formData.append('declarationAgreed', formState.declarationAgreed ? 'true' : 'false');
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
   try {
-    console.log(`[BXC Frontend] 🚀 Transmitting multipart form to: ${endpoint}`);
     const response = await fetch(endpoint, {
       method: 'POST',
       body: formData,
+      signal: controller.signal,
     });
+    clearTimeout(timeoutId);
 
-    const result = await response.json();
-    console.log('[BXC Frontend] 📥 Backend responded with:', result);
+    const rawText = await response.text();
+    let result = null;
+    if (rawText) {
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        throw new Error(`Server returned an invalid response (HTTP ${response.status}). Please try again.`);
+      }
+    }
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || `Submission failed with status: ${response.status}`);
+    if (!response.ok || !result?.success) {
+      throw new Error(result?.message || `Submission failed with status: ${response.status}`);
     }
 
     return result;
   } catch (error) {
-    // If server was unreachable or network failure
+    clearTimeout(timeoutId);
+    if (error.name === 'AbortError') {
+      throw new Error('Request timed out. Please check your internet connection or try a smaller resume file.');
+    }
     if (error.name === 'TypeError' && error.message.includes('fetch')) {
       throw new Error(`Unable to connect to BXC server at ${baseUrl}. Please check your internet connection or verify the backend server is running.`);
     }
@@ -133,17 +146,29 @@ export const submitHiringApplication = async (formState, resumeFile) => {
 };
 
 /**
- * Fetch role definitions and options from helper endpoint if available
+ * Fetch role definitions and options from helper endpoint if available (cached per session)
  */
 export const fetchRoleOptions = async () => {
+  if (cachedRoles) return cachedRoles;
   const baseUrl = getApiBaseUrl();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), ROLES_TIMEOUT_MS);
+
   try {
-    const res = await fetch(`${baseUrl}/api/hiring/roles`, { method: 'GET' });
+    const res = await fetch(`${baseUrl}/api/hiring/roles`, {
+      method: 'GET',
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
     if (res.ok) {
-      return await res.json();
+      cachedRoles = await res.json();
+      return cachedRoles;
     }
   } catch (err) {
-    console.warn('Using offline role options:', err.message);
+    clearTimeout(timeoutId);
+    if (import.meta.env.DEV) {
+      console.warn('Using offline role options:', err.message);
+    }
   }
   return null;
 };

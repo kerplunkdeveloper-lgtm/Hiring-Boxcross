@@ -60,6 +60,7 @@ export default function HiringProcessSection({ onApplyClick }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {steps.map((step, idx) => {
             const Icon = step.icon;
+            const durations = ['4.2s', '4.8s', '5.3s', '4.5s'];
             return (
               <motion.div 
                 key={idx}
@@ -67,35 +68,44 @@ export default function HiringProcessSection({ onApplyClick }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -4, borderColor: 'rgba(204, 241, 65, 0.5)' }}
-                className="bg-neutral-950/70 rounded-2xl p-5 border border-neutral-900 transition-colors flex flex-col justify-between"
+                whileHover={{ y: -4 }}
+                className="relative p-[1.5px] overflow-hidden rounded-2xl group shadow-md hover:shadow-volt-glow"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3.5">
-                    <span className="font-display font-black text-xl sm:text-2xl text-neutral-600 group-hover:text-[#ccf141] transition-colors">
-                      {step.num}
-                    </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-black text-[#ccf141] border border-[#ccf141]/30">
-                      {step.duration}
-                    </span>
+                {/* Smooth Continuous Spinning Neon Volt Border Beam */}
+                <div
+                  className="absolute inset-[-200%] animate-border-spin bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0deg,transparent_270deg,rgba(204,241,65,0.3)_315deg,#ccf141_360deg)] will-change-transform pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity"
+                  style={{ animationDuration: durations[idx % durations.length] }}
+                />
+
+                {/* Inner Card Content */}
+                <div className="relative h-full w-full bg-neutral-950 rounded-[15px] p-5 border border-neutral-900 group-hover:border-transparent transition-colors flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3.5">
+                      <span className="font-display font-black text-xl sm:text-2xl text-neutral-600 group-hover:text-[#ccf141] transition-colors">
+                        {step.num}
+                      </span>
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-black text-[#ccf141] border border-[#ccf141]/30">
+                        {step.duration}
+                      </span>
+                    </div>
+
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#ccf141] mb-2.5 sm:mb-3">
+                      <Icon className="w-4 h-4" />
+                    </div>
+
+                    <h3 className="font-display font-black text-sm sm:text-base text-[#ccf141] uppercase tracking-wide mb-1 sm:mb-1.5">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-neutral-400 text-xs leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
 
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#ccf141] mb-2.5 sm:mb-3">
-                    <Icon className="w-4 h-4" />
+                  <div className="mt-4 sm:mt-5 pt-3 border-t border-neutral-900 flex items-center justify-between text-[10px] text-neutral-500 uppercase tracking-widest">
+                    <span>Phase {step.num}</span>
+                    <span className="text-[#ccf141] font-medium">Standard</span>
                   </div>
-
-                  <h3 className="font-display font-black text-sm sm:text-base text-white uppercase tracking-wide mb-1 sm:mb-1.5">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-neutral-400 text-xs leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-
-                <div className="mt-4 sm:mt-5 pt-3 border-t border-neutral-900 flex items-center justify-between text-[10px] text-neutral-500 uppercase tracking-widest">
-                  <span>Phase {step.num}</span>
-                  <span className="text-[#ccf141] font-medium">Standard</span>
                 </div>
               </motion.div>
             );
