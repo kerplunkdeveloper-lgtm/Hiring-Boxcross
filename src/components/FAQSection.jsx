@@ -12,7 +12,7 @@ export default function FAQSection() {
 
   return (
     <section id="faq-section" className="py-12 sm:py-20 bg-black border-t border-neutral-900">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
         
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -48,7 +48,7 @@ export default function FAQSection() {
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-3.5 sm:p-5 text-left flex items-center justify-between gap-3 hover:bg-neutral-900/50 transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 hover:bg-neutral-900/50 transition-colors"
                 >
                   <span className="font-display font-bold text-xs sm:text-base text-white pr-2">
                     {faq.q}
@@ -72,7 +72,7 @@ export default function FAQSection() {
                       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-3.5 pb-3.5 pt-1 sm:px-5 sm:pb-4 text-neutral-400 text-xs sm:text-sm leading-relaxed border-t border-neutral-900/70">
+                      <div className="px-4 pb-4 pt-1 sm:px-5 sm:pb-4 text-neutral-400 text-xs sm:text-sm leading-relaxed border-t border-neutral-900/70">
                         {faq.a}
                       </div>
                     </motion.div>

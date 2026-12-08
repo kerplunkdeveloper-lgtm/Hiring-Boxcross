@@ -31,8 +31,6 @@ import {
 } from '../data/hiringData';
 import { submitHiringApplication } from '../api/hiringApi';
 
-const STORAGE_KEY = 'bxc_hiring_form_compact_v1';
-
 const INITIAL_STATE = {
   // 1. Profile
   fullName: '',
@@ -74,15 +72,7 @@ const STEPS = [
 ];
 
 export default function HiringForm({ initialSelectedRole, onSubmissionSuccess }) {
-  const [formData, setFormData] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return { ...INITIAL_STATE, ...JSON.parse(saved) };
-    } catch (e) {
-      // ignore storage error
-    }
-    return INITIAL_STATE;
-  });
+  const [formData, setFormData] = useState(INITIAL_STATE);
 
   const [activeStep, setActiveStep] = useState(1);
   const [resumeFile, setResumeFile] = useState(null);
@@ -104,18 +94,6 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
       });
     }
   };
-
-  // Sync draft (removes storage when form is clean/reset)
-  useEffect(() => {
-    try {
-      const isClean = !formData.fullName && !formData.phone && !formData.email && (!formData.positions || formData.positions.length === 0);
-      if (isClean) {
-        localStorage.removeItem(STORAGE_KEY);
-      } else {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
-      }
-    } catch (e) {}
-  }, [formData]);
 
   // Handle role auto-select from carousel
   useEffect(() => {
@@ -273,10 +251,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
         }),
       };
 
-      // 1. Clear saved draft from localStorage
-      localStorage.removeItem(STORAGE_KEY);
-
-      // 2. Completely reset form state back to initial empty state
+      // 1. Completely reset form state back to initial empty state
       setFormData(INITIAL_STATE);
       setResumeFile(null);
       if (fileInputRef.current) {
@@ -286,7 +261,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
       setErrorMessage('');
       setActiveStep(1);
 
-      // 3. Show success receipt modal with captured snapshot
+      // 2. Show success receipt modal with captured snapshot
       if (onSubmissionSuccess) {
         onSubmissionSuccess(response, applicantSnapshot);
       }
@@ -299,7 +274,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
   };
 
   return (
-    <section id="apply-form" ref={formCardRef} className="py-12 sm:py-20 bg-black relative overflow-hidden">
+    <section id="apply-form" ref={formCardRef} className="pt-8 pb-14 sm:py-24 bg-black relative overflow-hidden">
       
       {/* Dark Brick Wall Arena Background with Lighting & Gradient Overlays */}
       <div 
@@ -314,11 +289,11 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[600px] h-[300px] sm:h-[450px] bg-[#ccf141]/8 blur-[120px] pointer-events-none rounded-full" />
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 relative z-10">
+      <div className="max-w-2xl mx-auto px-5 sm:px-6 relative z-10">
         
         {/* Compact Form Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 border border-neutral-800 text-[#ccf141] text-[10px] font-bold uppercase tracking-widest mb-2 shadow-sm">
+        <div className="text-center mb-4 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950 border border-neutral-800 text-[#ccf141] text-[10px] font-bold uppercase tracking-widest mb-2 sm:mb-3 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ccf141] animate-pulse" />
             <span>Careers • Puducherry Arena</span>
           </div>
@@ -329,7 +304,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
         </div>
 
         {/* Minimalist 4-Segmented Stepper Dock */}
-        <div className="mb-6 p-1.5 rounded-2xl bg-neutral-950/80 backdrop-blur-xl border border-neutral-800/90 flex items-center justify-between gap-1 shadow-2xl">
+        <div className="mb-4 sm:mb-6 p-1.5 rounded-2xl bg-neutral-950/80 backdrop-blur-xl border border-neutral-800/90 flex items-center justify-between gap-1 shadow-2xl">
           {STEPS.map((step) => {
             const isActive = activeStep === step.id;
             const isCompleted = activeStep > step.id;
@@ -391,9 +366,9 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.22 }}
-                className="space-y-4"
+                className="space-y-3.5 sm:space-y-5"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-neutral-900">
+                <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-neutral-900">
                   <span className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
                     <User className="w-3.5 h-3.5 text-[#ccf141]" />
                     <span>01. Personal Details</span>
@@ -403,7 +378,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
 
                 {/* Full Name */}
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                     Full Name <span className="text-[#ccf141]">*</span>
                   </label>
                   <input
@@ -427,9 +402,9 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
                 </div>
 
                 {/* Phone & Email Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                       Mobile / WhatsApp <span className="text-[#ccf141]">*</span>
                     </label>
                     <input
@@ -453,7 +428,7 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                       Email Address <span className="text-[#ccf141]">*</span>
                     </label>
                     <input
@@ -478,9 +453,9 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
                 </div>
 
                 {/* Location & Age Confirmation */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                       Current Location <span className="text-[#ccf141]">*</span>
                     </label>
                     <input
@@ -504,10 +479,10 @@ export default function HiringForm({ initialSelectedRole, onSubmissionSuccess })
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                       Age Verification <span className="text-[#ccf141]">*</span>
                     </label>
-                    <div className="grid grid-cols-2 gap-2 h-[42px]">
+                    <div className="grid grid-cols-2 gap-2.5 h-[46px] sm:h-[42px]">
                       <button
                         type="button"
                         onClick={() => handleChange('is18Plus', true)}

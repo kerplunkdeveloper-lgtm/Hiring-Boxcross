@@ -46,18 +46,25 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Offset-aware smooth scroll helper (accounts for sticky navbar)
+  // Deterministic smooth scroll helper (walks offsetTop so it always lands at the exact section start)
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
-    if (el) {
-      const navHeight = 70;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+    if (!el) return;
+
+    const header = document.querySelector('header');
+    const navHeight = header ? header.offsetHeight : (window.innerWidth < 640 ? 64 : 80);
+
+    let targetTop = 0;
+    let node = el;
+    while (node) {
+      targetTop += node.offsetTop;
+      node = node.offsetParent;
     }
+
+    window.scrollTo({
+      top: Math.max(0, targetTop - navHeight),
+      behavior: 'smooth'
+    });
   };
 
   // When applicant clicks a role in RolesSection
@@ -82,7 +89,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-[#ccf141] selection:text-black overflow-x-hidden">
+    <div className="min-h-screen bg-black text-zinc-100 flex flex-col font-sans selection:bg-[#ccf141] selection:text-black overflow-x-clip">
       
       {/* Top Reading / Scroll Progress Bar with Framer Motion Spring */}
       <motion.div 
@@ -129,7 +136,7 @@ export default function App() {
 
       {/* Official Bottom Brand Marker */}
       <footer className="py-8 border-t border-neutral-900 bg-black text-center select-none pb-20 sm:pb-8">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col items-center gap-2">
+        <div className="max-w-7xl mx-auto px-5 flex flex-col items-center gap-2">
           <img src="/navbar-logo.png" alt="Box & Cross" className="h-5 opacity-70 object-contain" />
           <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">
             Box & Cross Performance Arena • Puducherry • Careers
@@ -148,7 +155,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="sm:hidden fixed bottom-4 left-3.5 right-16 z-30"
+            className="sm:hidden fixed bottom-4 left-5 right-[72px] z-30"
           >
             <motion.button
               whileTap={{ scale: 0.97 }}
@@ -177,7 +184,7 @@ export default function App() {
             whileHover={{ scale: 1.1, y: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-4 sm:bottom-6 right-3.5 sm:right-6 z-40 w-10 sm:w-11 h-10 sm:h-11 rounded-full bg-[#ccf141] text-black shadow-volt-glow flex items-center justify-center font-black transition-colors"
+            className="fixed bottom-4 sm:bottom-6 right-5 sm:right-6 z-40 w-10 sm:w-11 h-10 sm:h-11 rounded-full bg-[#ccf141] text-black shadow-volt-glow flex items-center justify-center font-black transition-colors"
             title="Scroll to top"
             aria-label="Scroll to top"
           >

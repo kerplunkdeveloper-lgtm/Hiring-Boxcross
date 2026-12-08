@@ -5,18 +5,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 64px;
     background-color: #000000;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 80px;
+    }
+  }
+
   body {
     background-color: #000000;
     color: #f4f4f5;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
   }
   

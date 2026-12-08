@@ -15,7 +15,7 @@ const iconMap = {
 export default function PerksSection() {
   return (
     <section id="perks-section" className="py-12 sm:py-20 bg-black border-t border-neutral-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <motion.div 
@@ -32,13 +32,11 @@ export default function PerksSection() {
           <h2 className="font-display font-black text-2xl sm:text-5xl uppercase tracking-tight text-white">
             WHY BUILD YOUR CAREER AT <span className="text-[#ccf141]">BOX & CROSS</span>?
           </h2>
-          <p className="mt-2.5 sm:mt-3 text-neutral-400 text-xs sm:text-sm px-2">
-            Puducherry's benchmark combat and athletic performance arena designed for relentless growth.
-          </p>
+          
         </motion.div>
 
         {/* Perks Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {PERKS.map((perk, idx) => {
             const Icon = iconMap[perk.icon] || Trophy;
             return (
@@ -49,7 +47,7 @@ export default function PerksSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4, borderColor: 'rgba(204, 241, 65, 0.5)' }}
-                className="bg-neutral-950/70 rounded-2xl p-4.5 sm:p-6 border border-neutral-900 transition-colors flex flex-col justify-between"
+                className="bg-neutral-950/70 rounded-2xl p-5 sm:p-6 border border-neutral-900 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#ccf141] mb-3 sm:mb-4">

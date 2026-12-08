@@ -36,7 +36,7 @@ export default function HiringProcessSection({ onApplyClick }) {
 
   return (
     <section id="process-section" className="py-12 sm:py-20 bg-black border-t border-neutral-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         
         <motion.div 
           initial={{ opacity: 0, y: 25 }}
@@ -57,7 +57,7 @@ export default function HiringProcessSection({ onApplyClick }) {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
@@ -68,7 +68,7 @@ export default function HiringProcessSection({ onApplyClick }) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4, borderColor: 'rgba(204, 241, 65, 0.5)' }}
-                className="bg-neutral-950/70 rounded-2xl p-4 sm:p-5 border border-neutral-900 transition-colors flex flex-col justify-between"
+                className="bg-neutral-950/70 rounded-2xl p-5 border border-neutral-900 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
@@ -112,7 +112,7 @@ export default function HiringProcessSection({ onApplyClick }) {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={onApplyClick}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-xs font-bold uppercase tracking-wider text-neutral-200 hover:text-[#ccf141] hover:border-[#ccf141]/50 transition-all shadow-sm"
+            className="w-full max-w-xs sm:max-w-none sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-xs font-bold uppercase tracking-wider text-neutral-200 hover:text-[#ccf141] hover:border-[#ccf141]/50 transition-all shadow-sm"
           >
             <span>Proceed to Application</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

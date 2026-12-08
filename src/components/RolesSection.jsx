@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   Flame,
@@ -8,9 +8,7 @@ import {
   TrendingUp,
   Sparkles,
   Briefcase,
-  Check,
   Clock,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -31,9 +29,11 @@ const iconMap = {
 export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] }) {
   const [activeFilter, setActiveFilter] = useState('All');
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const mobileScrollRef = useRef(null);
 
   const categories = ['All', 'Coaching', 'Operations', 'Sales', 'Facility'];
 
@@ -68,7 +68,31 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
   // Reset index when filter or view size changes
   useEffect(() => {
     setCurrentIndex(0);
+    setMobileActiveIdx(0);
+    if (mobileScrollRef.current) {
+      mobileScrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
   }, [activeFilter, cardsPerView]);
+
+  // Sync mobile active dot with native horizontal snap scroll
+  const handleMobileScroll = useCallback(() => {
+    const container = mobileScrollRef.current;
+    if (!container || !container.firstElementChild) return;
+    const cardWidth = container.firstElementChild.getBoundingClientRect().width + 12; // card width + gap-3 (12px)
+    if (cardWidth <= 0) return;
+    const idx = Math.round(container.scrollLeft / cardWidth);
+    setMobileActiveIdx(Math.max(0, Math.min(idx, filteredRoles.length - 1)));
+  }, [filteredRoles.length]);
+
+  const scrollToMobileCard = (idx) => {
+    const container = mobileScrollRef.current;
+    if (!container || !container.children[idx]) return;
+    const target = container.children[idx];
+    container.scrollTo({
+      left: target.offsetLeft - 20, // account for px-5
+      behavior: 'smooth'
+    });
+  };
 
   // Next & Prev Slide Handlers (Smooth Infinite Loop)
   const handlePrev = useCallback(() => {
@@ -118,32 +142,35 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
   return (
     <section 
       id="roles-section" 
-      className="py-12 sm:py-20 lg:py-24 bg-black border-t border-b border-neutral-900 relative overflow-hidden"
+      className="py-14 sm:py-20 lg:py-24 bg-black border-t border-b border-neutral-900 relative overflow-hidden"
     >
       {/* Background ambient radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#ccf141]/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-4 sm:gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-5 sm:mb-10 gap-4 sm:gap-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="inline-flex items-center gap-2 text-[#ccf141] font-display uppercase tracking-widest text-xs font-bold mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#ccf141] shadow-[0_0_8px_#ccf141] animate-pulse" />
-              <span>Roles and Responsibilities</span>
+           
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="font-display font-black text-2xl sm:text-5xl uppercase text-white tracking-tight">
+                OPEN <span className="text-[#ccf141] text-glow-volt">POSITIONS</span>
+              </h2>
+              <span className="sm:hidden text-[11px] font-mono text-neutral-400">
+                <span className="text-[#ccf141] font-bold">{String(mobileActiveIdx + 1).padStart(2, '0')}</span>
+                <span className="text-neutral-600"> / {String(filteredRoles.length).padStart(2, '0')}</span>
+              </span>
             </div>
-            <h2 className="font-display font-black text-2xl sm:text-5xl uppercase text-white tracking-tight">
-              OPEN <span className="text-[#ccf141] text-glow-volt">POSITIONS</span>
-            </h2>
           </motion.div>
 
           {/* Minimalist Filter Pills & Carousel Quick Controls: Horizontally scrollable track on mobile */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 touch-pan-x w-full lg:w-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 touch-pan-x w-full lg:w-auto -mx-5 px-5 sm:mx-0 sm:px-0">
             {categories.map((cat) => {
               const count = cat === 'All' 
                 ? POSITIONS_LIST.length 
@@ -154,15 +181,15 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
-                  className={`px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 select-none flex items-center gap-1.5 shrink-0 ${
+                  className={`px-3.5 py-1.5 rounded-full sm:rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 select-none flex items-center gap-1.5 shrink-0 ${
                     activeFilter === cat
                       ? 'bg-[#ccf141] text-black shadow-volt-glow font-black'
-                      : 'bg-neutral-950 border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
+                      : 'bg-white/[0.03] sm:bg-neutral-950 border border-white/10 sm:border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
                   }`}
                 >
                   <span>{cat}</span>
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    activeFilter === cat ? 'bg-black/20 text-black font-black' : 'bg-neutral-900 text-neutral-400'
+                    activeFilter === cat ? 'bg-black/20 text-black font-black' : 'bg-white/5 sm:bg-neutral-900 text-neutral-400'
                   }`}>
                     {count}
                   </span>
@@ -209,9 +236,115 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
           </div>
         </div>
 
-        {/* Carousel Viewport Container */}
+        {/* Mobile Native Snap-Scroll Peek Carousel (sm:hidden) */}
+        <div className="sm:hidden -mx-5">
+          <div
+            ref={mobileScrollRef}
+            onScroll={handleMobileScroll}
+            className="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar px-5 py-2 touch-pan-x"
+          >
+            {filteredRoles.map((role) => {
+              const IconComponent = iconMap[role.icon] || Flame;
+              const isSelected = selectedRoles.includes(role.id);
+
+              return (
+                <div
+                  key={role.id}
+                  className="w-[82vw] max-w-[330px] shrink-0 snap-start"
+                >
+                  <div
+                    className={`h-full rounded-2xl p-5 flex flex-col justify-between border backdrop-blur-xl relative overflow-hidden transition-colors ${
+                      isSelected
+                        ? 'bg-neutral-950 border-[#ccf141] ring-1 ring-[#ccf141]/50 shadow-volt-glow'
+                        : 'bg-gradient-to-b from-neutral-900/60 to-neutral-950/95 border-white/10'
+                    }`}
+                  >
+                    {/* Subtle Top Accent Line */}
+                    <div className={`absolute top-0 inset-x-0 h-[1.5px] ${
+                      isSelected ? 'bg-[#ccf141]' : 'bg-gradient-to-r from-transparent via-[#ccf141]/30 to-transparent'
+                    }`} />
+
+                    <div>
+                      {/* Top Row: Icon + Badge */}
+                      <div className="flex items-center justify-between mb-4">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+                          isSelected
+                            ? 'bg-[#ccf141] text-black border-[#ccf141]'
+                            : 'bg-white/[0.04] border-white/10 text-[#ccf141]'
+                        }`}>
+                          <IconComponent className="w-[18px] h-[18px]" />
+                        </div>
+
+                        <span className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest bg-[#ccf141]/10 text-[#ccf141] border border-[#ccf141]/25">
+                          {role.badge}
+                        </span>
+                      </div>
+
+                      {/* Title & Meta */}
+                      <h3 className="font-display font-black text-lg text-white uppercase tracking-wide leading-snug">
+                        {role.title}
+                      </h3>
+
+                      <div className="flex items-center gap-2 mt-1.5 mb-3 text-[11px] text-neutral-400">
+                        <span className="text-[#ccf141] font-semibold">{role.category}</span>
+                        <span className="text-neutral-600">•</span>
+                        <span className="flex items-center gap-1 text-neutral-400">
+                          <Clock className="w-3 h-3 text-neutral-500" />
+                          {role.experienceNeeded}
+                        </span>
+                      </div>
+
+                      {/* Summary */}
+                      <p className="text-neutral-300/90 text-xs leading-relaxed mb-4">
+                        {role.summary}
+                      </p>
+
+                      {/* Key Skills */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {role.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[10px] text-neutral-300"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile Progress Dots & Swipe Hint */}
+          {filteredRoles.length > 1 && (
+            <div className="mt-4 px-5 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                {filteredRoles.map((role, idx) => (
+                  <button
+                    key={role.id}
+                    type="button"
+                    onClick={() => scrollToMobileCard(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      mobileActiveIdx === idx
+                        ? 'w-6 bg-[#ccf141] shadow-volt-glow'
+                        : 'w-1.5 bg-neutral-800'
+                    }`}
+                    aria-label={`View ${role.title}`}
+                  />
+                ))}
+              </div>
+              <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-medium">
+                Swipe to explore →
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Desktop & Tablet Carousel Viewport Container */}
         <div 
-          className="relative group select-none"
+          className="hidden sm:block relative group select-none"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -294,7 +427,7 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                         </p>
 
                         {/* Key Skills Tags */}
-                        <div className="flex flex-wrap gap-1.5 mb-6">
+                        <div className="flex flex-wrap gap-1.5">
                           {role.skills.map((skill) => (
                             <span
                               key={skill}
@@ -304,35 +437,6 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
                             </span>
                           ))}
                         </div>
-                      </div>
-
-                      {/* Bottom Action Button */}
-                      <div className="pt-4 border-t border-neutral-900">
-                        <motion.button
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectRoleAndApply(role.id);
-                          }}
-                          className={`w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 ${
-                            isSelected
-                              ? 'bg-[#ccf141] text-black shadow-volt-glow font-black'
-                              : 'bg-neutral-900 hover:bg-[#ccf141] text-neutral-200 hover:text-black border border-neutral-800 hover:border-[#ccf141] font-bold'
-                          }`}
-                        >
-                          {isSelected ? (
-                            <>
-                              <Check className="w-4 h-4 stroke-[3]" />
-                              <span>Selected in Form</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>Select Role & Apply</span>
-                              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-                            </>
-                          )}
-                        </motion.button>
                       </div>
 
                     </motion.div>
@@ -366,9 +470,9 @@ export default function RolesSection({ onSelectRoleAndApply, selectedRoles = [] 
           )}
         </div>
 
-        {/* Carousel Bottom Bar: Indicator Dots & Position Counter */}
+        {/* Carousel Bottom Bar: Indicator Dots & Position Counter (Desktop & Tablet) */}
         {isCarouselActive && (
-          <div className="mt-6 sm:mt-8 flex items-center justify-between px-1">
+          <div className="hidden sm:flex mt-8 items-center justify-between px-1">
             {/* Dot & Bar Indicators */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
