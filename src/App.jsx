@@ -5,10 +5,10 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import RolesSection from './components/RolesSection';
 import HiringForm from './components/HiringForm';
+import PerksSection from './components/PerksSection';
+import HiringProcessSection from './components/HiringProcessSection';
+import FAQSection from './components/FAQSection';
 
-const PerksSection = lazy(() => import('./components/PerksSection'));
-const HiringProcessSection = lazy(() => import('./components/HiringProcessSection'));
-const FAQSection = lazy(() => import('./components/FAQSection'));
 const ApplicationSuccessModal = lazy(() => import('./components/ApplicationSuccessModal'));
 const ApiConfigModal = lazy(() => import('./components/ApiConfigModal'));
 
@@ -137,19 +137,16 @@ export default function App() {
           onSubmissionSuccess={handleSubmissionSuccess}
         />
 
-        {/* Below-the-fold sections lazy-loaded for faster initial load */}
-        <Suspense fallback={null}>
-          {/* Arena Culture & Benefits */}
-          <PerksSection />
+        {/* Arena Culture & Benefits */}
+        <PerksSection />
 
-          {/* Recruitment Pipeline Process */}
-          <HiringProcessSection 
-            onApplyClick={() => scrollToSection('apply-form')}
-          />
+        {/* Recruitment Pipeline Process */}
+        <HiringProcessSection 
+          onApplyClick={() => scrollToSection('apply-form')}
+        />
 
-          {/* FAQs */}
-          <FAQSection />
-        </Suspense>
+        {/* FAQs */}
+        <FAQSection />
       </main>
 
       {/* Official Bottom Brand Marker */}

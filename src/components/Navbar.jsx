@@ -96,16 +96,17 @@ export default function Navbar({ onScrollToSection }) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-b border-neutral-800/80 bg-black/95 backdrop-blur-2xl px-4 pt-3 pb-5 space-y-3 overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden absolute top-full left-0 right-0 z-50 border-b border-neutral-800/80 bg-black/95 backdrop-blur-2xl px-5 pt-3 pb-5 space-y-3 shadow-2xl"
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => (
                 <button
                   key={link.name}
+                  type="button"
                   onClick={() => handleNavClick(link.target)}
                   className="text-left px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-[#ccf141] hover:bg-neutral-900/60 active:bg-neutral-900 flex items-center justify-between transition-colors"
                 >
@@ -117,6 +118,7 @@ export default function Navbar({ onScrollToSection }) {
 
             <div className="pt-3 border-t border-neutral-900 flex flex-col gap-2">
               <button
+                type="button"
                 onClick={() => handleNavClick('apply-form')}
                 className="w-full py-3.5 bg-[#ccf141] text-black font-black tracking-wider rounded-xl uppercase shadow-volt-glow flex items-center justify-center gap-2 text-xs active:scale-[0.99] transition-transform"
               >
